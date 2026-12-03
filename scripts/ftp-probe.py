@@ -1,15 +1,10 @@
 #!/usr/bin/env python3
 """Read-only HostGator FTP check.
 
-Connects on port 21, logs in, and lists the home directory.
-It never uploads, deletes, or creates files.
-
-Order:
-  1. Explicit FTPS with certificate verification.
-  2. If that fails because the certificate does not verify, explicit FTPS
-     again without verification (FTP-Deploy-Action's default loose mode).
-  3. If FTPS never completes a login, one plain FTP listing.
-A password rejected over TLS is not sent again in clear text.
+Connects on port 21 with explicit FTPS, requires a verified certificate,
+logs in, and lists the home directory.
+It never uploads, deletes, or creates files, and it does not retry
+with verification disabled or with plain FTP.
 """
 
 from __future__ import annotations
@@ -129,10 +124,13 @@ def close_quietly(ftp) -> None:
 
 def attempt(mode: str, host: str, user: str, password: str, *, tls: bool, verify: bool, redact) -> Attempt:
     result = Attempt(mode)
+    if not tls or not verify:
+        result.error = "Only verified explicit FTPS is allowed."
+        return result
     ftp = None
     try:
         if tls:
-            context = ssl.create_default_context() if verify else ssl._create_unverified_context()
+            context = ssl.create_default_context()
             ftp = ReuseFTP_TLS(context=context, timeout=TIMEOUT)
             ftp.connect(host, PORT, timeout=TIMEOUT)
             result.connected = True
@@ -239,43 +237,21 @@ def main() -> int:
 
     strict = attempt("ftps-strict", host, user, password, tls=True, verify=True, redact=redact)
     emit(strict, redact)
-    if strict.listed:
+    if strict.listed and strict.cert_verified:
         conclude(
-            "Explicit FTPS on port 21 succeeded. Certificate verification, login, and the directory listing all worked. Plain FTP was not used."
+            "Explicit FTPS on port 21 succeeded. Certificate verification, login, and the directory listing all worked."
         )
         return 0
-
-    loose = None
-    if strict.cert_failed and not strict.login:
-        loose = attempt("ftps-loose", host, user, password, tls=True, verify=False, redact=redact)
-        emit(loose, redact)
-        if loose.listed:
-            conclude(
-                "Explicit FTPS on port 21 logged in and listed the directory. The certificate did not verify; TLS was negotiated with verification disabled, which matches FTP-Deploy-Action's default security loose. Plain FTP was not used."
-            )
-            return 0
-
-    ftps_attempts = [strict] if loose is None else [strict, loose]
-    if any(item.tls for item in ftps_attempts):
-        if any(item.login for item in ftps_attempts):
-            conclude("Explicit FTPS logged in, and the directory listing did not succeed. Plain FTP was not used.")
-        elif any(item.login_rejected for item in ftps_attempts):
-            conclude(
-                "The server finished the TLS handshake and rejected the login. Plain FTP was not used, so the password was not sent in clear text."
-            )
-        else:
-            conclude("Explicit FTPS negotiated TLS, and the login did not succeed. Plain FTP was not used.")
+    if strict.cert_failed:
+        conclude("Explicit FTPS on port 21 failed certificate verification. Login was not retried without verification.")
         return 1
-
-    plain = attempt("ftp", host, user, password, tls=False, verify=False, redact=redact)
-    emit(plain, redact)
-    if plain.listed:
-        conclude("Explicit FTPS did not log in. Plain FTP on port 21 listed the directory.")
-        return 0
-    if plain.login:
-        conclude("Explicit FTPS did not log in. Plain FTP logged in, and the directory listing did not succeed.")
+    if strict.login:
+        conclude("Explicit FTPS logged in with a verified certificate, and the directory listing did not succeed.")
         return 1
-    conclude("Explicit FTPS failed, and one plain FTP attempt on port 21 also failed. No files were uploaded.")
+    if strict.login_rejected:
+        conclude("The server presented a verified certificate and rejected the login.")
+        return 1
+    conclude("Explicit FTPS on port 21 did not complete. Certificate verification stayed on, and nothing was uploaded.")
     return 1
 
 

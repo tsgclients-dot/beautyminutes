@@ -47,6 +47,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           port: 21
+          security: strict
           local-dir: ./
           server-dir: ./
           exclude: |

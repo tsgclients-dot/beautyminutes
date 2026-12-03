@@ -218,7 +218,7 @@ test("the manual FTP check lists the directory and does not upload", () => {
   assert.match(workflow, /python3 scripts\/ftp-probe\.py/);
   assert.match(probe, /PORT = 21/);
   assert.match(probe, /ftps-strict/);
-  assert.match(probe, /ftps-loose/);
+  assert.doesNotMatch(probe, /ftps-loose|_create_unverified_context/);
   assert.doesNotMatch(probe, /storbinary|storlines|mkd\(|voidcmd\(\s*["']STOR|mput|mirror/);
 });
 
@@ -228,6 +228,7 @@ test("deploy workflow uploads with explicit FTPS and skips missing secrets", () 
   assert.doesNotMatch(workflow, /pull_request:/);
   assert.match(workflow, /SamKirkland\/FTP-Deploy-Action@v4\.4\.0/);
   assert.match(workflow, /protocol:\s*ftps/);
+  assert.match(workflow, /security:\s*strict/);
   assert.match(workflow, /port:\s*21/);
   assert.match(workflow, /server-dir:\s*\.\//);
   assert.match(workflow, /secrets\.FTP_SERVER/);

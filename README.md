@@ -76,8 +76,8 @@ The upload leaves out repo-only paths:
 - `scripts/`
 - `data/`
 
-HostGator’s FTP certificate often names the server rather than the site domain. FTP-Deploy-Action’s default `security` value is `loose`, which allows that connection. Set `security: strict` on the deploy step when the certificate matches `FTP_SERVER`.
+The deploy step sets `security: strict`, so the FTP certificate must match `FTP_SERVER`. Use the HostGator server hostname, which is covered by the host’s wildcard certificate.
 
-To check the login without uploading, run [Test FTP connection](.github/workflows/ftp-connection.yml) from the Actions tab (`workflow_dispatch`) on this branch. The job connects to `FTP_SERVER` on port 21 and lists the home directory. It tries explicit FTPS with certificate verification, retries explicit FTPS without verification when the certificate is the problem, and tries plain FTP once only when FTPS never completes a login. A password the server rejects over TLS is not sent again in clear text. This repository is public, and a run started by the Cursor app does not receive the Actions secrets, so the login check has to be started from the Actions tab by someone with write access.
+To check the login without uploading, run [Test FTP connection](.github/workflows/ftp-connection.yml) from the Actions tab (`workflow_dispatch`). The job connects to `FTP_SERVER` on port 21, requires a verified certificate, and lists the home directory. It does not retry with verification turned off.
 
 The workflow does not empty the server before uploading. Files this action has uploaded before are updated on later deploys. The FTP sync state file (`.ftp-deploy-sync-state.json`) stays on the server and is gitignored locally.
