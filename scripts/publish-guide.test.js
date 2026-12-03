@@ -89,9 +89,10 @@ test("dry-run consumes the example file and writes nothing", () => {
   assert.match(result.html, /amazon-adsystem\.com/);
   assert.match(result.html, /tag=YOURTAG-20/);
   assert.doesNotMatch(result.html, /someone-20/);
-  const imageSrcs = [...result.html.matchAll(/<img\b[^>]*\bsrc="([^"]*)"/gi)].map((match) => match[1]);
-  assert.ok(imageSrcs.length >= 2);
-  for (const src of imageSrcs) assert.match(src, /^https:\/\/([^/]+\.)?(media-amazon\.com|amazon-adsystem\.com)\//);
+  const productImages = [...result.html.matchAll(/class="product-image"[\s\S]*?<img\b[^>]*\bsrc="([^"]*)"/gi)].map((match) => match[1]);
+  assert.ok(productImages.length >= 1);
+  for (const src of productImages) assert.match(src, /^https:\/\/([^/]+\.)?(media-amazon\.com|amazon-adsystem\.com)\//);
+  assert.match(result.html, /images\/logo\.png/);
   assert.equal(fs.existsSync(path.join(dir, "guides", `${RESERVED_SLUG}.html`)), false);
   assert.equal(fs.existsSync(path.join(repo, "guides", `${RESERVED_SLUG}.html`)), false);
 });

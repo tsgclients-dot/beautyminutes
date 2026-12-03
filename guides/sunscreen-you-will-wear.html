@@ -8,24 +8,27 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Outfit:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="frame">
   <div class="topnote">Product links go to Amazon. You pay Amazon’s price. We may earn a commission once an Associates ID is connected. <a href="../disclosure.html">Disclosure</a></div>
   <header class="site-header">
-    <a class="wordmark" href="../index.html">
-      <span class="mark">BM</span>
-      <span><strong>Beauty Minutes</strong><span>Routines, not a warehouse</span></span>
-    </a>
+    <a class="wordmark" href="../index.html"><img class="logo-img" src="../images/logo.png" alt="Le Timeless Beauté"></a>
+    <div class="header-note"><p class="contact">Short routines</p><p><a href="../guides.html">The guides</a></p></div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav">
+      <a href="../index.html">Home</a>
       <a href="../guides.html" aria-current="page">Guides</a>
       <a href="../about.html">About</a>
       <a href="../disclosure.html">Disclosure</a>
     </nav>
   </header>
+  <div class="hero-still">
+    <img src="../images/header/spa.jpg" alt="">
+  </div>
   <main id="main">
     <header class="article-hero">
       <p class="kicker">Skin · 2 minutes</p>
@@ -71,10 +74,12 @@
     </div>
   </main>
   <footer class="site-footer">
+    <p class="footer-links"><a href="../index.html">Home</a> | <a href="../guides.html">Guides</a> | <a href="../about.html">About</a> | <a href="../disclosure.html">Disclosure</a></p>
     <p data-prototype-flag class="prototype-flag">Prototype: links open Amazon, and no Associates tracking ID is set. Add yours in js/site.js after Amazon accepts the site.</p>
     <p>© <span id="year">2026</span> Beauty Minutes · <a href="../disclosure.html">Affiliate disclosure</a></p>
   </footer>
   <script src="../js/site.js"></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  </div>
 </body>
 </html>
