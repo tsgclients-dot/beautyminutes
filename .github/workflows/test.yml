@@ -1,0 +1,26 @@
+name: Test guide publisher
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run publisher tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Run tests
+        run: |
+          node --test scripts/publish-guide.test.js
+          python3 -m py_compile scripts/ftp-probe.py
