@@ -2,9 +2,6 @@ name: Test FTP connection
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - cursor/weekly-guide-ftp-deploy-89ae
 
 permissions:
   contents: read
