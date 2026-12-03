@@ -9,6 +9,17 @@
 const ASSOCIATE_TAG = "";
 const ASSOCIATE_TAG_PLACEHOLDER = "YOURTAG-20";
 
+const rotator = document.querySelector("[data-rotator]");
+if (rotator && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const slides = [...rotator.querySelectorAll("img")];
+  let index = 0;
+  window.setInterval(() => {
+    slides[index].classList.remove("is-current");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("is-current");
+  }, 7000);
+}
+
 const navToggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector(".site-nav");
 

@@ -402,7 +402,10 @@ function renderGuide(template, guide, tagInfo) {
 }
 
 function assertRenderedImages(html) {
-  const tags = [...html.matchAll(/<(img|iframe)\b[^>]*>/gi)].map((match) => match[0]);
+  const blocks = [...html.matchAll(/<(?:div|a)\b[^>]*class="[^"]*product-image[^"]*"[^>]*>[\s\S]*?<\/(?:div|a)>/gi)].map((match) => match[0]);
+  const embeds = [...html.matchAll(/<[^>]*data-amazon-embed[^>]*>[\s\S]*?<\/div>/gi)].map((match) => match[0]);
+  const regions = [...blocks, ...embeds];
+  const tags = regions.flatMap((region) => [...region.matchAll(/<(img|iframe)\b[^>]*>/gi)].map((match) => match[0]));
   if (tags.length === 0) throw new Error("Generated guide has no product image.");
   for (const tag of tags) {
     const srcMatch = tag.match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
