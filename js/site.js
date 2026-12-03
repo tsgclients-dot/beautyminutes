@@ -1,7 +1,13 @@
-/* Add your Amazon Associates tracking ID after the program accepts this site.
-   Example: const ASSOCIATE_TAG = "beautyminutes-20";
-   Leave it empty until then. Links still open Amazon; they just are not tracked. */
+/* Amazon Associates tracking.
+   ASSOCIATE_TAG is the live ID. Leave it "" until Amazon accepts the site.
+   ASSOCIATE_TAG_PLACEHOLDER is stamped onto weekly guide links until then.
+   YOURTAG-20 is not a real tracking ID and does not earn a commission.
+   When the application is approved, set ASSOCIATE_TAG to your tag
+   (for example "beautyminutes-20"). Leave the placeholder line as YOURTAG-20
+   so pages already published can swap it in the browser.
+   scripts/publish-guide.js reads these two lines. Keep the double quotes. */
 const ASSOCIATE_TAG = "";
+const ASSOCIATE_TAG_PLACEHOLDER = "YOURTAG-20";
 
 const navToggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector(".site-nav");
@@ -21,6 +27,28 @@ document.querySelectorAll("[data-amazon-query]").forEach((link) => {
   link.target = "_blank";
   link.rel = "nofollow sponsored noopener noreferrer";
 });
+
+document.querySelectorAll("[data-amazon-href]").forEach((link) => {
+  let url;
+  try {
+    url = new URL(link.getAttribute("data-amazon-href"));
+  } catch (error) {
+    return;
+  }
+  const host = url.hostname.toLowerCase();
+  if (host !== "www.amazon.com" && host !== "amazon.com" && host !== "smile.amazon.com") return;
+  const tag = ASSOCIATE_TAG || ASSOCIATE_TAG_PLACEHOLDER;
+  if (tag) url.searchParams.set("tag", tag);
+  link.href = url.toString();
+  link.target = "_blank";
+  link.rel = "nofollow sponsored noopener noreferrer";
+});
+
+if (ASSOCIATE_TAG && ASSOCIATE_TAG_PLACEHOLDER && ASSOCIATE_TAG !== ASSOCIATE_TAG_PLACEHOLDER) {
+  document.querySelectorAll("[data-amazon-embed]").forEach((node) => {
+    node.innerHTML = node.innerHTML.split(ASSOCIATE_TAG_PLACEHOLDER).join(ASSOCIATE_TAG);
+  });
+}
 
 document.querySelectorAll("[data-prototype-flag]").forEach((node) => {
   node.hidden = Boolean(ASSOCIATE_TAG);

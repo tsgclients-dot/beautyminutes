@@ -1,0 +1,26 @@
+{
+  "example": true,
+  "note": "EXAMPLE ONLY. This is sample product data for scripts/publish-guide.js. It is not a real guide. The script will refuse to add it to the site. Copy this file, set example to false, and replace every field. image must be a SiteStripe embed or an Amazon-hosted image URL from SiteStripe or the Product Advertising API. Do not download product images into this repo. description must be your own sentences.",
+  "title": "EXAMPLE shelf that should not go live",
+  "slug": "example-do-not-publish",
+  "date": "2026-12-03",
+  "category": "skin",
+  "minutes": "Weekly",
+  "kicker": "Weekly guide · Example",
+  "summary": "Sample summary for a product list the publisher can read. It is not a guide on the live site.",
+  "intro": "This file is sample data for the weekly guide publisher. It is not a recommendation, and it should never be turned into a page on the site.\n\nThe sentences are original example copy, written so the script has something to read. They are not text from an Amazon listing.",
+  "products": [
+    {
+      "name": "EXAMPLE unscented moisturizer",
+      "link": "https://www.amazon.com/dp/B00EXAMPL1",
+      "image": "https://m.media-amazon.com/images/I/EXAMPLEIMAGE.jpg",
+      "description": "Sample sentence, written for this example file, about a plain moisturizer someone might keep by the sink. It is not a manufacturer description and it is not from an Amazon listing."
+    },
+    {
+      "name": "EXAMPLE mineral sunscreen",
+      "link": "https://www.amazon.com/dp/B00EXAMPL2",
+      "image": "<a href=\"https://www.amazon.com/dp/B00EXAMPL2?tag=someone-20&linkCode=li2\"><img src=\"https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=B00EXAMPL2&Format=_SL250_&ID=AsinImage&MarketPlace=US&ServiceVersion=20070822&WS=1&tag=someone-20\" alt=\"\"></a>",
+      "description": "Sample sentence, written for this example file, about choosing a sunscreen texture that gets used on the way out the door. Replace this with your own words before publishing a real guide."
+    }
+  ]
+}
