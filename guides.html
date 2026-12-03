@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guides · Beauty Minutes</title>
+  <meta name="description" content="Ten short Beauty Minutes guides: morning and night routines, sunscreen, fragrance-free skin, mascara, lips, wavy hair, hands, and a gym-bag kit.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Outfit:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="topnote">Product links go to Amazon. You pay Amazon’s price. We may earn a commission once an Associates ID is connected. <a href="disclosure.html">Disclosure</a></div>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">
+      <span class="mark">BM</span>
+      <span>
+        <strong>Beauty Minutes</strong>
+        <span>Routines, not a warehouse</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav">
+      <a href="guides.html" aria-current="page">Guides</a>
+      <a href="about.html">About</a>
+      <a href="disclosure.html">Disclosure</a>
+    </nav>
+  </header>
+  <main id="main">
+    <header class="page-intro">
+      <p class="kicker">The library</p>
+      <h1>Ten guides. Then stop shopping.</h1>
+      <p>These are written as advice, not as a catalog of everything Amazon sells. Filter by what you are actually trying to finish this week.</p>
+    </header>
+    <div class="filters" role="group" aria-label="Filter guides">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="skin" aria-pressed="false">Skin</button>
+      <button type="button" data-filter="color" aria-pressed="false">Color</button>
+      <button type="button" data-filter="hair" aria-pressed="false">Hair and hands</button>
+    </div>
+    <div class="guide-list catalog">
+      <a class="row" data-category="skin" href="guides/five-minute-morning.html">
+        <span class="minutes">5 min</span>
+        <span><strong>The five-minute morning face</strong><em>A sequence short enough to do before you find your keys.</em></span>
+        <span class="go">Read</span>
+      </a>
+      <a class="row" data-category="skin" href="guides/five-minute-night.html">
+        <span class="minutes">5 min</span>
+        <span><strong>The five-minute night reset</strong><em>Remove the day, pick one treatment, moisturize.</em></span>
+        <span class="go">Read</span>
+      </a>
+      <a class="row" data-category="skin" href="guides/fragrance-free-basics.html">
+        <span class="minutes">5 min</span>
+        <span><strong>Fragrance-free basics</strong><em>What the label means when skin is easily annoyed.</em></span>
+        <span class="go">Read</span>
+      </a>
+      <a class="row" data-category="skin" href="guides/sunscreen-you-will-wear.html">
+        <span class="minutes">2 min</span>
+        <span><strong>Sunscreen you will wear</strong><em>The formula you finish is the one that works.</em></span>
+        <span class="go">Read</span>
+      </a>
+      <a class="row" data-category="color" href="guides/workday-mascara.html">
+        <span class="minutes">2 min</span>
+        <span><strong>Workday mascara</strong><em>Smudge, removal, and when waterproof is a bad idea.</em></span>
+        <span class="go">Read</span>
+      </a>
+      <a class="row" data-category="color" href="guides/coffee-proof-lip.html">
+        <span class="minutes">1 min</span>
+        <span><strong>Coffee-proof lip color</strong><em>Stains stay. Gloss leaves. Dryness is the cost.</em></span>
+        <span class="go">Read</span>
+      </a>
+      <a class="row" data-category="hair" href="guides/wavy-hair-ten-minutes.html">
+        <span class="minutes">10 min</span>
+        <span><strong>Wash day for wavy hair</strong><em>Cream or gel on soaking hair, then leave it alone.</em></span>
+        <span class="go">Read</span>
+      </a>
+      <a class="row" data-category="hair" href="guides/five-minute-hands.html">
+        <span class="minutes">5 min</span>
+        <span><strong>Hands and nails in five minutes</strong><em>The routine that lives next to the sink.</em></span>
+        <span class="go">Read</span>
+      </a>
+      <a class="row" data-category="color" href="guides/gym-bag-kit.html">
+        <span class="minutes">5 min</span>
+        <span><strong>The gym-bag face kit</strong><em>A short list that does not melt into the lining.</em></span>
+        <span class="go">Read</span>
+      </a>
+      <a class="row" data-category="skin" href="guides/how-we-choose.html">
+        <span class="minutes">Notes</span>
+        <span><strong>How we choose a link</strong><em>The rules behind every Amazon button on this site.</em></span>
+        <span class="go">Read</span>
+      </a>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p data-prototype-flag class="prototype-flag">Prototype: links open Amazon, and no Associates tracking ID is set. Add yours in js/site.js after Amazon accepts the site.</p>
+    <p>© <span id="year">2026</span> Beauty Minutes · <a href="disclosure.html">Affiliate disclosure</a></p>
+  </footer>
+  <script src="js/site.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

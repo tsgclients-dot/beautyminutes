@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disclosure · Beauty Minutes</title>
+  <meta name="description" content="Beauty Minutes discloses how Amazon affiliate links work, what we earn, and what we do not collect at checkout, because there is no checkout.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Outfit:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="topnote">Product links go to Amazon. You pay Amazon’s price. We may earn a commission once an Associates ID is connected. <a href="disclosure.html">Disclosure</a></div>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">
+      <span class="mark">BM</span>
+      <span>
+        <strong>Beauty Minutes</strong>
+        <span>Routines, not a warehouse</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav">
+      <a href="guides.html">Guides</a>
+      <a href="about.html">About</a>
+      <a href="disclosure.html" aria-current="page">Disclosure</a>
+    </nav>
+  </header>
+  <main id="main">
+    <header class="page-intro">
+      <p class="kicker">Disclosure</p>
+      <h1>We may earn a commission. You should not pay extra for that.</h1>
+    </header>
+    <article class="prose" style="max-width: 42rem;">
+      <p>Beauty Minutes publishes product links to Amazon.com. If you buy through one of those links after this site is enrolled in the Amazon Associates program, we may earn an advertising commission on qualifying purchases. The price you see is Amazon’s price. We do not add a fee.</p>
+      <div class="callout">
+        <p>This prototype does not yet include an Associates tracking ID. Until that ID is added in <code>js/site.js</code>, a click is an ordinary visit to Amazon and Beauty Minutes earns nothing from it. Do not describe the site as an active Associate until Amazon has accepted the application.</p>
+      </div>
+      <h2>Once Amazon accepts the site</h2>
+      <p>Use a disclosure readers can see without hunting. The bar at the top of every page is the short version. Amazon also expects Associates to identify the relationship. A sentence you can keep on this page after acceptance:</p>
+      <p>Beauty Minutes is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.</p>
+      <h2>What we do not do</h2>
+      <ul>
+        <li>We do not take payment, store card numbers, or create customer accounts.</li>
+        <li>We do not ship products or handle returns. Amazon, and the seller of the item, do that.</li>
+        <li>We do not set the price, the stock, or the delivery date.</li>
+        <li>This prototype does not run its own analytics or advertising cookies. Amazon may use its own cookies after you leave this site. Read Amazon’s privacy policy on Amazon.</li>
+      </ul>
+      <h2>Trademarks</h2>
+      <p>Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Using those names here describes where the links go. It does not mean Amazon runs Beauty Minutes.</p>
+      <p><a href="guides/how-we-choose.html">How we choose a link</a> explains the editorial rules behind the product buttons.</p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <p data-prototype-flag class="prototype-flag">Prototype: links open Amazon, and no Associates tracking ID is set. Add yours in js/site.js after Amazon accepts the site.</p>
+    <p>© <span id="year">2026</span> Beauty Minutes · <a href="disclosure.html">Affiliate disclosure</a></p>
+  </footer>
+  <script src="js/site.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

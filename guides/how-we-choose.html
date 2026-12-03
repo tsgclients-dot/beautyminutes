@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Beauty Minutes chooses a link · Beauty Minutes</title>
+  <meta name="description" content="The editorial rules behind Beauty Minutes product links: category searches, no invented test results, and how Amazon Associates commission fits in.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Outfit:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="topnote">Product links go to Amazon. You pay Amazon’s price. We may earn a commission once an Associates ID is connected. <a href="../disclosure.html">Disclosure</a></div>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">
+      <span class="mark">BM</span>
+      <span><strong>Beauty Minutes</strong><span>Routines, not a warehouse</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav">
+      <a href="../guides.html" aria-current="page">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../disclosure.html">Disclosure</a>
+    </nav>
+  </header>
+  <main id="main">
+    <header class="article-hero">
+      <p class="kicker">Notes</p>
+      <h1>How we choose a link.</h1>
+      <p class="standfirst">A product button on this site is a door to a kind of product, with the downside written on the page. It is not a score, a secret bestseller list, or a clinic.</p>
+      <p class="byline">Beauty Minutes · December 2026</p>
+    </header>
+    <div class="layout">
+      <article class="prose">
+        <h2>What a link means</h2>
+        <p>Most buttons open an Amazon search for a product type: “tubing mascara,” “fragrance-free ceramide moisturizer,” “light-hold gel for wavy hair.” We do that so the page does not pretend a single shade or size will be in stock next month, and so we are not inventing a product review we did not do.</p>
+        <p>You still have to read the listing. Check the size, the scent, the return window, and whether the seller is who you think it is. Amazon’s price, at the moment you buy, is the price.</p>
+        <h2>What we will say</h2>
+        <ul>
+          <li>Who the product type is for, and who should skip it.</li>
+          <li>The tradeoff. Long-wear lip color dries lips out. Waterproof mascara is annoying to remove. Gel can crunch before it softens.</li>
+          <li>When the right move is fewer products, not a better cart.</li>
+        </ul>
+        <h2>What we will not say</h2>
+        <ul>
+          <li>That we tested 40 mascaras in a lab, unless we actually did, and then we would show the method.</li>
+          <li>That a cream treats eczema, acne, hair loss, or any other medical condition.</li>
+          <li>That a commission changed the ranking. On this prototype, the “ranking” is the order of the routine, and the links are unpaid until an Associates ID is added.</li>
+        </ul>
+        <h2>When the commission starts</h2>
+        <p>After Amazon accepts beautyminutes.com into Associates, the tracking ID goes in one place: <code>ASSOCIATE_TAG</code> at the top of <code>js/site.js</code>. Every product button on the site picks it up. Until that string is filled in, clicks are ordinary Amazon visits.</p>
+        <p>The longer version of the money relationship is on the <a href="../disclosure.html">disclosure page</a>. The short version stays in the green bar, because people should not have to find a footer to learn it.</p>
+        <h2>How a new guide gets in</h2>
+        <p>A new page has to teach a routine a person can finish. A weekly script can check that links still open and can draft a new note. It should not dump a hundred trending products onto the home page. This site is useful only while it stays smaller than Amazon.</p>
+      </article>
+      <aside class="picks">
+        <h2>See the rule in use</h2>
+        <p>Each of these explains the downside before it offers a search.</p>
+        <a class="pick" href="workday-mascara.html">
+          <span>Color</span>
+          <strong>Workday mascara</strong>
+          <em>Stay on this site</em>
+        </a>
+        <a class="pick" href="fragrance-free-basics.html">
+          <span>Skin</span>
+          <strong>Fragrance-free basics</strong>
+          <em>Stay on this site</em>
+        </a>
+        <a class="pick" href="sunscreen-you-will-wear.html">
+          <span>Skin</span>
+          <strong>Sunscreen you will wear</strong>
+          <em>Stay on this site</em>
+        </a>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p data-prototype-flag class="prototype-flag">Prototype: links open Amazon, and no Associates tracking ID is set. Add yours in js/site.js after Amazon accepts the site.</p>
+    <p>© <span id="year">2026</span> Beauty Minutes · <a href="../disclosure.html">Affiliate disclosure</a></p>
+  </footer>
+  <script src="../js/site.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
