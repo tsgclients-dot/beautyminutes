@@ -2,6 +2,11 @@ name: Test FTP connection
 
 on:
   workflow_dispatch:
+  # This branch trigger runs the read-only check before the workflow is on main.
+  # workflow_dispatch remains the way to run it by hand.
+  push:
+    branches:
+      - cursor/weekly-guide-ftp-deploy-89ae
 
 permissions:
   contents: read
