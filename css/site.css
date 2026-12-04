@@ -100,23 +100,6 @@ a:hover {
   height: auto;
 }
 
-.header-note {
-  text-align: right;
-  color: var(--text);
-  padding: 0.2rem 0.6rem 0.6rem;
-}
-
-.header-note p {
-  margin: 0.15rem 0;
-}
-
-.header-note .contact {
-  color: var(--green);
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  letter-spacing: 0.04em;
-}
-
 .nav-toggle {
   display: none;
   margin: 0 0.4rem 0.6rem auto;
@@ -688,10 +671,6 @@ code {
   }
 
   .row .go {
-    display: none;
-  }
-
-  .header-note {
     display: none;
   }
 
