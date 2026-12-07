@@ -1,0 +1,43 @@
+{
+  "example": false,
+  "title": "Winter static and hat hair",
+  "slug": "winter-static-hat-hair",
+  "date": "2026-12-09",
+  "category": "hair",
+  "minutes": "5 min",
+  "kicker": "Weekly guide",
+  "summary": "Dry air and wool hats make hair float. A few small changes to how you wash, dry and sleep will calm most of it down.",
+  "intro": "Winter static has a simple cause. Cold air outside holds very little moisture, and indoor heat dries it out even more. Dry hair holds a charge, so every time you pull off a hat or scarf, up it goes.\n\nYou don't need a whole new routine. Put moisture back in after you wash, rub less, and keep a little product around for the ends. A little of each product below goes a long way.\n\nOne free tip before the list. Rinse with lukewarm water, not hot. A hot shower feels great in December, but it strips the oils that keep hair smooth.",
+  "products": [
+    {
+      "name": "It's a 10 Haircare Miracle Leave-In, 10 fl. oz.",
+      "link": "https://www.amazon.com/dp/B005PV0FDG",
+      "image": "",
+      "description": "A spray leave-in you mist on towel-dried hair before you comb it out. It's light enough for fine hair if you keep it on the lengths and ends. Of everything here, this does the most against static, since it puts back the moisture the shower took out."
+    },
+    {
+      "name": "Aquis Original Microfiber Hair Towel",
+      "link": "https://www.amazon.com/dp/B000AM82GM",
+      "image": "",
+      "description": "Regular bath towels are rough, and scrubbing your head with one roughs up your hair too. This one is thin and soaks up water fast, so you can press and squeeze instead of rubbing. It also dries quickly on a hook, which is nice in a small bathroom."
+    },
+    {
+      "name": "Bass Large Oval Cushion Brush, Wild Boar and Nylon Bristles",
+      "link": "https://www.amazon.com/dp/B0006OU064",
+      "image": "",
+      "description": "Plastic brushes build up a charge as you brush. Boar bristle spreads your scalp's own oil down the hair, and the nylon pins in this one help it get through thicker hair. Use it on dry hair. It's not made for detangling wet hair."
+    },
+    {
+      "name": "Moroccanoil Treatment Hair Oil, 3.4 fl. oz.",
+      "link": "https://www.amazon.com/dp/B001AO0WCG",
+      "image": "",
+      "description": "This one's for flyaways during the day. Rub a drop or two between your palms and smooth it over the ends, or over the top after you take off a hat. Use less than you think. Too much and your hair looks greasy by lunch. The bottle lasts a long time."
+    },
+    {
+      "name": "Kitsch Satin Pillowcase with Zipper, Standard",
+      "link": "https://www.amazon.com/dp/B0CCWSGSCT",
+      "image": "",
+      "description": "Cotton pillowcases grab at your hair all night, so you wake up already frizzy. Satin lets hair slide, which means less tangling and fewer flyaways in the morning. The zipper keeps the pillow from slipping out, and it goes in the regular wash."
+    }
+  ]
+}

@@ -263,14 +263,12 @@ function classifyImage(product, index) {
     throw new Error(`products[${index}] should include either imageEmbed or imageUrl.`);
   }
   if (image) {
-    if (image.includes("<")) return { embed: image, imageUrl: "" };
-    return { embed: "", imageUrl: image };
+    if (image.includes("<")) return { embed: image, imageUrl: "", placeholder: false };
+    return { embed: "", imageUrl: image, placeholder: false };
   }
-  if (imageEmbed) return { embed: imageEmbed, imageUrl: "" };
-  if (imageUrl) return { embed: "", imageUrl };
-  throw new Error(
-    `${label} needs a SiteStripe embed or an Amazon image URL (SiteStripe or Product Advertising API). Local image files are not accepted.`
-  );
+  if (imageEmbed) return { embed: imageEmbed, imageUrl: "", placeholder: false };
+  if (imageUrl) return { embed: "", imageUrl, placeholder: false };
+  return { embed: "", imageUrl: "", placeholder: true };
 }
 
 function introHtml(raw) {
@@ -283,6 +281,9 @@ function introHtml(raw) {
 }
 
 function productImageHtml(product) {
+  if (product.placeholder) {
+    return `<div class="product-image product-placeholder" role="img" aria-label="Product photo coming soon"><span>Photo coming soon</span></div>`;
+  }
   if (product.embedHtml) {
     let inner = product.embedHtml;
     if (!/<a\b/i.test(inner) && !/<iframe\b/i.test(inner)) {
@@ -361,8 +362,10 @@ function normalizeGuide(data, tag) {
       bareUrl: links.bareUrl,
       embedHtml: "",
       imageSrc: "",
+      placeholder: false,
     };
-    if (image.embed) normalized.embedHtml = sanitizeEmbed(image.embed, tag);
+    if (image.placeholder) normalized.placeholder = true;
+    else if (image.embed) normalized.embedHtml = sanitizeEmbed(image.embed, tag);
     else normalized.imageSrc = normalizeImageUrl(image.imageUrl, tag);
     return normalized;
   });
@@ -406,7 +409,8 @@ function assertRenderedImages(html) {
   const embeds = [...html.matchAll(/<[^>]*data-amazon-embed[^>]*>[\s\S]*?<\/div>/gi)].map((match) => match[0]);
   const regions = [...blocks, ...embeds];
   const tags = regions.flatMap((region) => [...region.matchAll(/<(img|iframe)\b[^>]*>/gi)].map((match) => match[0]));
-  if (tags.length === 0) throw new Error("Generated guide has no product image.");
+  const placeholders = (html.match(/product-placeholder/g) || []).length;
+  if (tags.length === 0 && placeholders === 0) throw new Error("Generated guide has no product image.");
   for (const tag of tags) {
     const srcMatch = tag.match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
     if (!srcMatch) throw new Error("A product image is missing src.");
@@ -475,29 +479,45 @@ function publishGuide({ root, dataPath, dryRun }) {
   const html = renderGuide(template, guide, tagInfo);
   const guidePath = path.join(absoluteRoot, "guides", `${guide.slug}.html`);
   const indexPath = path.join(absoluteRoot, "guides.html");
+  const homePath = path.join(absoluteRoot, "index.html");
   const sitemapPath = path.join(absoluteRoot, "sitemap.xml");
   const loc = `https://beautyminutes.com/guides/${guide.slug}.html`;
   const index = fs.readFileSync(indexPath, "utf8");
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
+  const home = fs.existsSync(homePath) ? fs.readFileSync(homePath, "utf8") : "";
   const href = `guides/${guide.slug}.html`;
 
-  if (fs.existsSync(guidePath) || index.includes(`href="${href}"`) || sitemap.includes(loc)) {
+  if (
+    fs.existsSync(guidePath) ||
+    index.includes(`href="${href}"`) ||
+    sitemap.includes(loc) ||
+    home.includes(`href="${href}"`)
+  ) {
     throw new Error(`${href} is already on the site. Pick a new slug.`);
   }
 
   const nextIndex = insertWeekly(index, WEEKLY_MARKER, catalogRow(guide), "guides.html");
   const nextSitemap = insertWeekly(sitemap, WEEKLY_MARKER, `\n  <url><loc>${loc}</loc></url>`, "sitemap.xml");
+  let nextHome = "";
+  if (home.includes(WEEKLY_MARKER)) {
+    nextHome = insertWeekly(home, WEEKLY_MARKER, catalogRow(guide), "index.html").replace(
+      /All (\d+) guides/,
+      (_, count) => `All ${Number(count) + 1} guides`
+    );
+  }
   const files = [
     { file: guidePath, content: html, previous: null },
     { file: indexPath, content: nextIndex, previous: index },
     { file: sitemapPath, content: nextSitemap, previous: sitemap },
   ];
+  if (nextHome) files.push({ file: homePath, content: nextHome, previous: home });
 
   const verb = dryRun ? "Would publish" : "Published";
   const lines = [
     dryRun ? "Dry run. No files written." : "",
     `${verb} guides/${guide.slug}.html`,
     dryRun ? "Would add it to the top of guides.html" : "Added it to the top of guides.html",
+    nextHome ? (dryRun ? "Would add it to the top of the home page list" : "Added it to the top of the home page list") : "",
     dryRun ? `Would add ${loc} to sitemap.xml` : `Added ${loc} to sitemap.xml`,
     `Associate tag: ${tagInfo.tag}${tagInfo.placeholder ? " (placeholder)" : ""}`,
     example ? "Example data was only validated. It is not a guide on the site." : "",

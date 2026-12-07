@@ -202,6 +202,27 @@ test("local files, foreign hosts, and scripts are rejected", () => {
   }
 });
 
+test("an empty product image uses a placeholder and keeps the given link", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bm-placeholder-"));
+  copySite(dir);
+  const data = realGuide({
+    slug: "placeholder-week",
+    products: [
+      {
+        name: "A bottle with no photo yet",
+        link: "https://www.amazon.com/dp/B00REALONE",
+        image: "",
+        description: "Original note about a product whose photo is not available until an Associates image can be embedded.",
+      },
+    ],
+  });
+  const result = publishGuide({ root: dir, dataPath: writeGuide(dir, data, "empty-image.json"), dryRun: true });
+  assert.match(result.html, /product-placeholder/);
+  assert.match(result.html, /Photo coming soon/);
+  assert.match(result.html, /https:\/\/www\.amazon\.com\/dp\/B00REALONE/);
+  assert.doesNotMatch(result.html, /m\.media-amazon\.com/);
+});
+
 test("the reserved example slug cannot be published as a real guide", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bm-reserved-"));
   copySite(dir);
