@@ -1,0 +1,15 @@
+# Apache rules for the HostGator document root.
+# /404.html is already on the site. Without this, missing URLs get the host's generic 404.
+ErrorDocument 404 /404.html
+
+# FTP-Deploy-Action keeps .ftp-deploy-sync-state.json on the server so later
+# deploys can upload only what changed. FTP can still read and write that file.
+# These rules only stop HTTP from downloading it, or git metadata.
+# FilesMatch covers the filename. The rewrite also covers files inside .git/.
+<FilesMatch "^\.(git|ftp-deploy)">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)\.(git|ftp-deploy) - [F,L]
+</IfModule>

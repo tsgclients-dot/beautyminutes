@@ -50,6 +50,9 @@ jobs:
           security: strict
           local-dir: ./
           server-dir: ./
+          # **/.git* matches .git, .gitignore, and .github only. It does not
+          # match .htaccess, which has to upload: Apache reads it for the
+          # custom 404 and to refuse web access to the FTP sync state.
           exclude: |
             **/.git*
             **/.git*/**

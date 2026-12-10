@@ -6,7 +6,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const test = require("node:test");
-const { DISCLOSURE, RESERVED_SLUG, publishGuide } = require("./publish-guide");
+const { DISCLOSURE, RESERVED_SLUG, SITE_ORIGIN, publishGuide } = require("./publish-guide");
 
 const repo = path.resolve(__dirname, "..");
 const script = path.join(repo, "scripts", "publish-guide.js");
@@ -142,10 +142,12 @@ test("a guide is created newest-first with a placeholder tag and Amazon images",
   const library = index.indexOf('href="guides/five-minute-morning.html"');
   assert.ok(newer > 0 && newer < older && older < library);
 
-  const newLoc = sitemap.indexOf("https://beautyminutes.com/guides/coffee-week-lip.html");
-  const oldLoc = sitemap.indexOf("https://beautyminutes.com/guides/cold-morning-skin.html");
-  const about = sitemap.indexOf("https://beautyminutes.com/about.html");
+  assert.equal(first.loc, `${SITE_ORIGIN}/guides/cold-morning-skin.html`);
+  const newLoc = sitemap.indexOf(`${SITE_ORIGIN}/guides/coffee-week-lip.html`);
+  const oldLoc = sitemap.indexOf(`${SITE_ORIGIN}/guides/cold-morning-skin.html`);
+  const about = sitemap.indexOf(`${SITE_ORIGIN}/about.html`);
   assert.ok(newLoc > 0 && newLoc < oldLoc && oldLoc < about);
+  assert.doesNotMatch(sitemap, /https?:\/\/beautyminutes\.com/);
 
   const files = fs.readdirSync(path.join(dir, "guides"));
   assert.deepEqual(
@@ -202,6 +204,27 @@ test("local files, foreign hosts, and scripts are rejected", () => {
   }
 });
 
+test("an empty product image uses a placeholder and keeps the given link", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bm-placeholder-"));
+  copySite(dir);
+  const data = realGuide({
+    slug: "placeholder-week",
+    products: [
+      {
+        name: "A bottle with no photo yet",
+        link: "https://www.amazon.com/dp/B00REALONE",
+        image: "",
+        description: "Original note about a product whose photo is not available until an Associates image can be embedded.",
+      },
+    ],
+  });
+  const result = publishGuide({ root: dir, dataPath: writeGuide(dir, data, "empty-image.json"), dryRun: true });
+  assert.match(result.html, /product-placeholder/);
+  assert.match(result.html, /Photo coming soon/);
+  assert.match(result.html, /https:\/\/www\.amazon\.com\/dp\/B00REALONE/);
+  assert.doesNotMatch(result.html, /m\.media-amazon\.com/);
+});
+
 test("the reserved example slug cannot be published as a real guide", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bm-reserved-"));
   copySite(dir);
@@ -223,6 +246,35 @@ test("the manual FTP check lists the directory and does not upload", () => {
   assert.doesNotMatch(probe, /storbinary|storlines|mkd\(|voidcmd\(\s*["']STOR|mput|mirror/);
 });
 
+test("sitemap, robots, and generated pages use the live domain", () => {
+  assert.equal(SITE_ORIGIN, "https://beautyminutes.digitalcherries.com");
+  assert.doesNotMatch(fs.readFileSync(script, "utf8"), /https?:\/\/beautyminutes\.com/);
+
+  const sitemap = fs.readFileSync(path.join(repo, "sitemap.xml"), "utf8");
+  const robots = fs.readFileSync(path.join(repo, "robots.txt"), "utf8");
+  const originPattern = SITE_ORIGIN.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  assert.match(sitemap, new RegExp(`${originPattern}/guides/winter-static-hat-hair\\.html`));
+  assert.doesNotMatch(sitemap, /https?:\/\/beautyminutes\.com/);
+  assert.match(robots, new RegExp(`^Sitemap: ${originPattern}/sitemap\\.xml$`, "m"));
+  assert.doesNotMatch(robots, /https?:\/\/beautyminutes\.com/);
+
+  const pages = [];
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === ".git" || entry.name === "node_modules") continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith(".html")) pages.push(full);
+    }
+  }
+  walk(repo);
+  assert.ok(pages.length > 0);
+  for (const page of pages) {
+    const html = fs.readFileSync(page, "utf8");
+    assert.doesNotMatch(html, /https?:\/\/beautyminutes\.com/, path.relative(repo, page));
+  }
+});
+
 test("deploy workflow uploads with explicit FTPS and skips missing secrets", () => {
   const workflow = fs.readFileSync(path.join(repo, ".github", "workflows", "deploy.yml"), "utf8");
   assert.match(workflow, /branches:\s*\n\s*-\s*main/);
@@ -240,4 +292,27 @@ test("deploy workflow uploads with explicit FTPS and skips missing secrets", () 
   for (const pattern of ["**/.git*", "**/.github/**", "**/README.md", "**/scripts/**", "**/data/**", "**/guides/_template.html"]) {
     assert.ok(workflow.includes(pattern), `missing exclude ${pattern}`);
   }
+});
+
+test("deploy uploads .htaccess, which serves the custom 404 and hides the sync state", () => {
+  const htaccess = fs.readFileSync(path.join(repo, ".htaccess"), "utf8");
+  assert.match(htaccess, /^ErrorDocument 404 \/404\.html$/m);
+  assert.match(htaccess, /<FilesMatch "\^\\\.\(git\|ftp-deploy\)">/);
+  assert.match(htaccess, /Require all denied/);
+  assert.match(htaccess, /RewriteRule \(\^\|\/\)\\\.\(git\|ftp-deploy\) - \[F,L\]/);
+
+  const notFound = fs.readFileSync(path.join(repo, "404.html"), "utf8");
+  assert.match(notFound, /href="\/css\/site\.css"/);
+  assert.match(notFound, /src="\/js\/site\.js"/);
+  assert.doesNotMatch(notFound, /(?:href|src)="(?!\/|#|https?:)[^"]+"/);
+
+  const workflow = fs.readFileSync(path.join(repo, ".github", "workflows", "deploy.yml"), "utf8");
+  const exclude = workflow.split(/exclude:\s*\|/)[1].split(/\n {0,8}[^\s]/)[0];
+  const patterns = exclude.split("\n").map((line) => line.trim()).filter((line) => line && !line.startsWith("#"));
+  for (const forbidden of [".htaccess", "**/.htaccess", ".*", "**/.*", "**/.ht*", ".ftp-deploy-sync-state.json", "**/.ftp-deploy*"]) {
+    assert.ok(!patterns.includes(forbidden), `exclude would drop ${forbidden}`);
+  }
+  assert.ok(patterns.includes("**/.git*"));
+  assert.doesNotMatch(fs.readFileSync(path.join(repo, ".gitignore"), "utf8"), /^\.htaccess$/m);
+  assert.match(fs.readFileSync(path.join(repo, ".gitignore"), "utf8"), /^\.ftp-deploy-sync-state\.json$/m);
 });

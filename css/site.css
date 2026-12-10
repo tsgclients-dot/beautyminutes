@@ -623,6 +623,25 @@ li {
   padding: 0.45rem;
 }
 
+.product-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 8.5rem;
+  text-align: center;
+  background:
+    radial-gradient(72px 42px at 50% 42%, rgba(198, 212, 127, 0.22), transparent 72%),
+    #1a0d0b;
+  color: var(--green);
+  font-family: var(--serif);
+  font-style: italic;
+  letter-spacing: 0.06em;
+}
+
+.product-placeholder span {
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
 .product-image img {
   display: block;
   width: 100%;
