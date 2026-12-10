@@ -7,6 +7,7 @@ const path = require("path");
 const DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases.";
 const WEEKLY_MARKER = "<!-- weekly-guides -->";
 const RESERVED_SLUG = "example-do-not-publish";
+const SITE_ORIGIN = "https://beautyminutes.digitalcherries.com";
 const CATEGORIES = new Set(["skin", "color", "hair"]);
 const IMAGE_SUFFIXES = ["media-amazon.com", "ssl-images-amazon.com", "images-amazon.com", "amazon-adsystem.com"];
 const LINK_HOSTS = new Set(["www.amazon.com", "amazon.com", "smile.amazon.com"]);
@@ -481,7 +482,7 @@ function publishGuide({ root, dataPath, dryRun }) {
   const indexPath = path.join(absoluteRoot, "guides.html");
   const homePath = path.join(absoluteRoot, "index.html");
   const sitemapPath = path.join(absoluteRoot, "sitemap.xml");
-  const loc = `https://beautyminutes.com/guides/${guide.slug}.html`;
+  const loc = `${SITE_ORIGIN}/guides/${guide.slug}.html`;
   const index = fs.readFileSync(indexPath, "utf8");
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
   const home = fs.existsSync(homePath) ? fs.readFileSync(homePath, "utf8") : "";
@@ -568,6 +569,7 @@ if (require.main === module) main();
 module.exports = {
   DISCLOSURE,
   RESERVED_SLUG,
+  SITE_ORIGIN,
   parseArgs,
   publishGuide,
 };
