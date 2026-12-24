@@ -12,4 +12,23 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule (^|/)\.(git|ftp-deploy) - [F,L]
+
+  # Canonical HTTPS + non-www redirect for beautyminutes.com
+  # Exclude .well-known/ for AutoSSL and leave beautyminutes.digitalcherries.com untouched.
+  RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+  RewriteCond %{HTTP_HOST} ^www\.beautyminutes\.com$ [NC]
+  RewriteRule ^(.*)$ https://beautyminutes.com/$1 [R=301,L]
+
+  RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+  RewriteCond %{HTTP_HOST} ^beautyminutes\.com$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^(.*)$ https://beautyminutes.com/$1 [R=301,L]
 </IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “alt-php74” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-alt-php74___lsphp .php .php7 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
