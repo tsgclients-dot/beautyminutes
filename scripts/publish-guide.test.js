@@ -147,7 +147,8 @@ test("a guide is created newest-first with a placeholder tag and Amazon images",
   const oldLoc = sitemap.indexOf(`${SITE_ORIGIN}/guides/cold-morning-skin.html`);
   const about = sitemap.indexOf(`${SITE_ORIGIN}/about.html`);
   assert.ok(newLoc > 0 && newLoc < oldLoc && oldLoc < about);
-  assert.doesNotMatch(sitemap, /https?:\/\/beautyminutes\.com/);
+  assert.doesNotMatch(sitemap, /beautyminutes\.digitalcherries\.com/);
+  assert.match(sitemap, /https:\/\/beautyminutes\.com\//);
 
   const files = fs.readdirSync(path.join(dir, "guides"));
   assert.deepEqual(
@@ -247,16 +248,16 @@ test("the manual FTP check lists the directory and does not upload", () => {
 });
 
 test("sitemap, robots, and generated pages use the live domain", () => {
-  assert.equal(SITE_ORIGIN, "https://beautyminutes.digitalcherries.com");
-  assert.doesNotMatch(fs.readFileSync(script, "utf8"), /https?:\/\/beautyminutes\.com/);
+  assert.equal(SITE_ORIGIN, "https://beautyminutes.com");
+  assert.doesNotMatch(fs.readFileSync(script, "utf8"), /beautyminutes\.digitalcherries\.com/);
 
   const sitemap = fs.readFileSync(path.join(repo, "sitemap.xml"), "utf8");
   const robots = fs.readFileSync(path.join(repo, "robots.txt"), "utf8");
   const originPattern = SITE_ORIGIN.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   assert.match(sitemap, new RegExp(`${originPattern}/guides/winter-static-hat-hair\\.html`));
-  assert.doesNotMatch(sitemap, /https?:\/\/beautyminutes\.com/);
+  assert.doesNotMatch(sitemap, /beautyminutes\.digitalcherries\.com/);
   assert.match(robots, new RegExp(`^Sitemap: ${originPattern}/sitemap\\.xml$`, "m"));
-  assert.doesNotMatch(robots, /https?:\/\/beautyminutes\.com/);
+  assert.doesNotMatch(robots, /beautyminutes\.digitalcherries\.com/);
 
   const pages = [];
   function walk(dir) {
@@ -271,7 +272,7 @@ test("sitemap, robots, and generated pages use the live domain", () => {
   assert.ok(pages.length > 0);
   for (const page of pages) {
     const html = fs.readFileSync(page, "utf8");
-    assert.doesNotMatch(html, /https?:\/\/beautyminutes\.com/, path.relative(repo, page));
+    assert.doesNotMatch(html, /beautyminutes\.digitalcherries\.com/, path.relative(repo, page));
   }
 });
 
