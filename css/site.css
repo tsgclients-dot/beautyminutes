@@ -499,6 +499,71 @@ li {
   display: none !important;
 }
 
+.vlogs {
+  margin: 0.35rem 0 0.2rem;
+}
+
+.vlog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.vlog-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 0.95rem 1rem;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--border);
+}
+
+.vlog-frame {
+  width: min(100%, 15.5rem);
+  margin: 0 auto 0.75rem;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #120907;
+  border: 1px solid var(--border);
+}
+
+.vlog-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #120907;
+}
+
+.vlog-card .minutes {
+  margin: 0;
+}
+
+.vlog-card h3 {
+  margin: 0.3rem 0 0.35rem;
+  font-style: italic;
+  letter-spacing: 0.03em;
+}
+
+.vlog-card p {
+  margin: 0;
+}
+
+.vlog-card .vlog-more {
+  margin-top: 0.45rem;
+}
+
+.vlog-card a {
+  color: var(--green);
+  font-family: var(--serif);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.92rem;
+}
+
+.vlog-card a:hover {
+  color: var(--gold);
+}
+
 .standfirst {
   margin: 0.4rem 0 0;
 }
@@ -676,7 +741,8 @@ code {
   .steps,
   .layout,
   .note-grid,
-  .product {
+  .product,
+  .vlog-grid {
     grid-template-columns: 1fr;
   }
 
