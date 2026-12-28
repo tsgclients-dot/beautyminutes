@@ -98,6 +98,36 @@
         <span class="go">Read</span>
       </a>
     </div>
+    <section class="vlogs" aria-labelledby="vlogs-heading">
+      <div class="section-head">
+        <h2 id="vlogs-heading">Quick vlogs</h2>
+      </div>
+      <div class="vlog-grid">
+        <article class="vlog-card">
+          <div class="vlog-frame">
+            <button class="vlog-play" type="button" aria-label="Play Cluster Lashes vs. Salon Extensions" data-vlog-src="media/lia-cluster-lashes.mp4" data-vlog-label="Cluster Lashes vs. Salon Extensions">
+              <img src="media/lia-cluster-lashes-poster.jpg" alt="" width="720" height="1280">
+              <span class="vlog-play-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="minutes">Video · 1 min</p>
+          <h3>Cluster Lashes vs. Salon Extensions</h3>
+          <p>Quick at-home underlash clusters compared with salon extensions.</p>
+        </article>
+        <article class="vlog-card">
+          <div class="vlog-frame">
+            <button class="vlog-play" type="button" aria-label="Play Winter Hair Routine" data-vlog-src="media/lia-winter-hair.mp4" data-vlog-label="Winter Hair Routine">
+              <img src="media/lia-winter-hair-poster.jpg" alt="" width="720" height="1280">
+              <span class="vlog-play-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="minutes">Video · 1 min</p>
+          <h3>Winter Hair Routine</h3>
+          <p>Simple ways to calm winter static and hat hair.</p>
+          <p class="vlog-more"><a href="guides/winter-static-hat-hair.html">Read the guide</a></p>
+        </article>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <p class="footer-links"><a href="index.html">Home</a> | <a href="guides.html">Guides</a> | <a href="about.html">About</a> | <a href="disclosure.html">Disclosure</a></p>
@@ -106,6 +136,25 @@
   </footer>
   <script src="js/site.js"></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script>
+    document.querySelectorAll(".vlog-play").forEach((button) => {
+      button.addEventListener("click", () => {
+        const frame = button.closest(".vlog-frame");
+        const video = document.createElement("video");
+        video.setAttribute("controls", "");
+        video.setAttribute("autoplay", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("controlsList", "nodownload");
+        video.setAttribute("aria-label", button.getAttribute("data-vlog-label"));
+        const source = document.createElement("source");
+        source.src = button.getAttribute("data-vlog-src");
+        source.type = "video/mp4";
+        video.appendChild(source);
+        frame.replaceChildren(video);
+        video.play().catch(() => {});
+      });
+    });
+  </script>
   </div>
 </body>
 </html>
