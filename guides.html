@@ -41,9 +41,10 @@
       <div class="vlog-grid">
         <article class="vlog-card">
           <div class="vlog-frame">
-            <video controls playsinline preload="none" controlsList="nodownload" poster="media/lia-cluster-lashes-poster.jpg" width="720" height="1280" aria-label="Cluster Lashes vs. Salon Extensions">
-              <source src="media/lia-cluster-lashes.mp4" type="video/mp4">
-            </video>
+            <button class="vlog-play" type="button" aria-label="Play Cluster Lashes vs. Salon Extensions" data-vlog-src="media/lia-cluster-lashes.mp4" data-vlog-label="Cluster Lashes vs. Salon Extensions">
+              <img src="media/lia-cluster-lashes-poster.jpg" alt="" width="720" height="1280">
+              <span class="vlog-play-icon" aria-hidden="true"></span>
+            </button>
           </div>
           <p class="minutes">Video · 1 min</p>
           <h3>Cluster Lashes vs. Salon Extensions</h3>
@@ -51,9 +52,10 @@
         </article>
         <article class="vlog-card">
           <div class="vlog-frame">
-            <video controls playsinline preload="none" controlsList="nodownload" poster="media/lia-winter-hair-poster.jpg" width="720" height="1280" aria-label="Winter Hair Routine">
-              <source src="media/lia-winter-hair.mp4" type="video/mp4">
-            </video>
+            <button class="vlog-play" type="button" aria-label="Play Winter Hair Routine" data-vlog-src="media/lia-winter-hair.mp4" data-vlog-label="Winter Hair Routine">
+              <img src="media/lia-winter-hair-poster.jpg" alt="" width="720" height="1280">
+              <span class="vlog-play-icon" aria-hidden="true"></span>
+            </button>
           </div>
           <p class="minutes">Video · 1 min</p>
           <h3>Winter Hair Routine</h3>
@@ -134,6 +136,25 @@
   </footer>
   <script src="js/site.js"></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script>
+    document.querySelectorAll(".vlog-play").forEach((button) => {
+      button.addEventListener("click", () => {
+        const frame = button.closest(".vlog-frame");
+        const video = document.createElement("video");
+        video.setAttribute("controls", "");
+        video.setAttribute("autoplay", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("controlsList", "nodownload");
+        video.setAttribute("aria-label", button.getAttribute("data-vlog-label"));
+        const source = document.createElement("source");
+        source.src = button.getAttribute("data-vlog-src");
+        source.type = "video/mp4";
+        video.appendChild(source);
+        frame.replaceChildren(video);
+        video.play().catch(() => {});
+      });
+    });
+  </script>
   </div>
 </body>
 </html>
