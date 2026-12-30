@@ -633,6 +633,10 @@ li {
   font-size: 0.95rem;
 }
 
+.byline-date {
+  white-space: nowrap;
+}
+
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 16.5rem;

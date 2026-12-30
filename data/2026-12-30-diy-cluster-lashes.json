@@ -1,0 +1,43 @@
+{
+  "example": false,
+  "title": "DIY cluster lashes in minutes",
+  "slug": "diy-cluster-lashes",
+  "date": "2026-12-30",
+  "category": "color",
+  "minutes": "5 min",
+  "kicker": "Weekly guide",
+  "summary": "At-home underlash clusters give you a natural-looking lash line in minutes, without a salon appointment. We compare four DIY formats, plus a remover to keep on hand.",
+  "intro": "Lash extensions are bonded one by one to individual natural lashes, which takes real time and upkeep. DIY cluster lashes are temporary cosmetics that sit in small sections along your lash line, so you get a lifted look at home. They’re not the same as professional extensions, and they’re not a permanent or lash-growth treatment. That’s the point when you just want polished lashes for a dinner or a busy week.\n\nMost DIY kits place clusters underneath your natural lashes rather than on top, so the band disappears into your lash line. Some come pre-bonded and press right into place. Others use a thin coat of bond and a dab of seal, with each cluster tucked slightly away from the waterline. Once you get the hang of it, a full set takes just a few minutes.\n\nTake them off the way your kit says, and never tug them off dry. If you have sensitive eyes or allergies, check the adhesive and remover ingredients, and follow the warnings on the box so your lashes and lids stay comfortable.",
+  "products": [
+    {
+      "name": "KISS imPRESS Press-On Falsies, Natural (Pre-Glued Starter Kit)",
+      "link": "https://www.amazon.com/dp/B0BX48DR1X",
+      "image": "",
+      "description": "The quickest place to start, because the clusters come pre-bonded and there’s nothing to brush on. KISS says they adhere instantly and last up to 24 hours. The pre-applied adhesive contains Rosin (Colophonium), a known contact allergen, so check first if you have sensitive skin or eyes."
+    },
+    {
+      "name": "KISS Falscara DIY Lash Extension Starter Kit, Lengthening (10 Wisps)",
+      "link": "https://www.amazon.com/dp/B082MQP2D7",
+      "image": "",
+      "description": "A classic drugstore bond-and-seal kit for a buildable lengthening look. KISS says each of the 10 wisps can be worn up to three times, for 24 hours with Bond and Seal or up to 14 days with Falscara Overnighter, sold separately. Skip mascara before and after. For removal, use Falscara Remover or an oil-free makeup remover."
+    },
+    {
+      "name": "Ardell Seamless Underlash Extensions Kit, Wispies",
+      "link": "https://www.amazon.com/dp/B0CFSB3GRS",
+      "image": "",
+      "description": "The one kit here with remover in the box. You get 36 knot-free Wispies clusters in four lengths, plus DUO bond and seal. Ardell claims up to six applications and one to 10 days of wear. The Seal is flammable, so keep it away from heat or flame, and keep the Butyrolactone-based Remover out of your eyes."
+    },
+    {
+      "name": "Lilac St. DIY Lash Extension Starter Kit, Originals (10mm & 12mm, 20 Lashes)",
+      "link": "https://www.amazon.com/dp/B0HD2QWD39",
+      "image": "",
+      "description": "You get 20 reusable clusters, handmade from vegan, cruelty-free Korean Silk PBT, with a C-to-D curl and lightly crisscrossed spacing. Sealer and remover are sold separately. Lilac St. cites up to 10 days of wear, depending on application and aftercare. Keep lashes dry right after applying, and avoid oil-based products during wear."
+    },
+    {
+      "name": "KISS FALSCARA DIY Lash Extension Remover with Natural Rosewater (50 ml)",
+      "link": "https://www.amazon.com/dp/B082MRBZZR",
+      "image": "",
+      "description": "Pair this with Falscara, since that kit has no remover. It takes off Falscara Wisps, Bond, and Seal along with eye makeup, and it lifts residue off the wisps so you can reuse them. The formula contains fragrance and quaternary ammonium compounds (Benzalkonium Chloride and Cetrimonium Chloride), so take care if your eyes are sensitive."
+    }
+  ]
+}
