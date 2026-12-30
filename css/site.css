@@ -631,6 +631,9 @@ li {
   margin: 0.8rem 0 0;
   color: var(--text-soft);
   font-size: 0.95rem;
+}
+
+.byline-date {
   white-space: nowrap;
 }
 
